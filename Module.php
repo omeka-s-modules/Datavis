@@ -56,17 +56,17 @@ ALTER TABLE datavis_vis ADD CONSTRAINT FK_A4B1D3067E3C61F9 FOREIGN KEY (owner_id
 ALTER TABLE datavis_vis ADD CONSTRAINT FK_A4B1D306F6BD1646 FOREIGN KEY (site_id) REFERENCES site (id) ON DELETE CASCADE;
 SQL;
         $conn = $services->get('Omeka\Connection');
-        $conn->exec('SET FOREIGN_KEY_CHECKS=0;');
-        $conn->exec($sql);
-        $conn->exec('SET FOREIGN_KEY_CHECKS=1;');
+        $conn->executeStatement('SET FOREIGN_KEY_CHECKS=0;');
+        $conn->executeStatement($sql);
+        $conn->executeStatement('SET FOREIGN_KEY_CHECKS=1;');
     }
 
     public function uninstall(ServiceLocatorInterface $services)
     {
         $conn = $services->get('Omeka\Connection');
-        $conn->exec('SET FOREIGN_KEY_CHECKS=0;');
-        $conn->exec('DROP TABLE IF EXISTS datavis_vis;');
-        $conn->exec('SET FOREIGN_KEY_CHECKS=1;');
+        $conn->executeStatement('SET FOREIGN_KEY_CHECKS=0;');
+        $conn->executeStatement('DROP TABLE IF EXISTS datavis_vis;');
+        $conn->executeStatement('SET FOREIGN_KEY_CHECKS=1;');
     }
 
     public function attachListeners(SharedEventManagerInterface $sharedEventManager)
