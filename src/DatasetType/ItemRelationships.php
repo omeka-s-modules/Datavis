@@ -8,6 +8,7 @@ use Laminas\Form\Element;
 use Laminas\Form\Fieldset;
 use Laminas\ServiceManager\ServiceManager;
 use Omeka\Api\Exception\NotFoundException;
+use Omeka\Api\Representation\ItemRepresentation;
 use Omeka\Api\Representation\SiteRepresentation;
 
 class ItemRelationships extends AbstractDatasetType
@@ -108,10 +109,17 @@ class ItemRelationships extends AbstractDatasetType
                 ['site-slug' => $vis->site()->slug(), 'controller' => 'item', 'id' => $item->id()],
                 ['force_canonical' => true]
             );
+            // The comment is the item's description as plain text. The diagram
+            // script keeps its line breaks.
+            $descriptionTerm = 'dcterms:description';
+            $template = $item->resourceTemplate();
+            if ($template && $template->descriptionProperty()) {
+                $descriptionTerm = $template->descriptionProperty()->term();
+            }
             $nodes[$item->id()] = [
                 'id' => $item->id(),
                 'label' => $item->displayTitle(),
-                'comment' => nl2br($item->displayDescription()),
+                'comment' => (string) $this->getFirstPublicValue($item, $descriptionTerm),
                 'url' => $sourceUrl,
             ];
             // Set the group
@@ -122,7 +130,7 @@ class ItemRelationships extends AbstractDatasetType
                     // Get the first property value, set the group label, and give
                     // every unique label a unique ID. Note that we get the group
                     // label according to the data type.
-                    $propertyValue = $item->value($groupByProperty->term());
+                    $propertyValue = $this->getFirstPublicValue($item, $groupByProperty->term());
                     $groupLabel = null;
                     if ($propertyValue) {
                         switch ($propertyValue->type()) {
@@ -157,6 +165,10 @@ class ItemRelationships extends AbstractDatasetType
                     $nodes[$item->id()]['group_label'] = $resourceClass ? $resourceClass->label() : null;
             }
             foreach ($item->objectValues() as $value) {
+                if (!$value->isPublic()) {
+                    // Private value. Do not make a link.
+                    continue;
+                }
                 $valueResource = $value->valueResource();
                 if (!in_array($valueResource->id(), $itemIds)) {
                     // Object resource not in item pool. Do not make a link.
@@ -212,5 +224,31 @@ class ItemRelationships extends AbstractDatasetType
             'nodes' => array_values($nodes),
             'links' => $links,
         ];
+    }
+
+    /**
+     * Get the first value of a property that a site visitor could see.
+     *
+     * Skips private values, and values that link to a private resource. The
+     * user who generates the dataset may be allowed to see those, but the
+     * dataset is served to everyone.
+     *
+     * @param ItemRepresentation $item
+     * @param string $term
+     * @return \Omeka\Api\Representation\ValueRepresentation|null
+     */
+    protected function getFirstPublicValue(ItemRepresentation $item, string $term)
+    {
+        foreach ($item->value($term, ['all' => true]) as $value) {
+            if (!$value->isPublic()) {
+                continue;
+            }
+            $valueResource = $value->valueResource();
+            if ($valueResource && !$valueResource->isPublic()) {
+                continue;
+            }
+            return $value;
+        }
+        return null;
     }
 }

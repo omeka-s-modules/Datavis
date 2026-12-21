@@ -14,7 +14,9 @@ abstract class AbstractDatasetType implements DatasetTypeInterface
     /**
      * Get all IDs of items that are in the dataset's search query.
      *
-     * Note that the items are restricted to the visualization's site.
+     * Note that the items are restricted to the visualization's site, and to
+     * public items. A dataset is saved and then served to everyone, so it must
+     * not depend on what the user who generates it is allowed to see.
      *
      * @param ServiceManager $services
      * @param  DatavisVisRepresentation $vis
@@ -26,6 +28,7 @@ abstract class AbstractDatasetType implements DatasetTypeInterface
 
         parse_str($vis->query(), $query);
         $query['site_id'] = $vis->site()->id();
+        $query['is_public'] = 1;
         return $api->search('items', $query, ['returnScalar' => 'id'])->getContent();
     }
 

@@ -100,7 +100,13 @@ class DatavisVisAdapter extends AbstractEntityAdapter
             $entity->setTitle($request->getValue('o:title'));
         }
         if ($this->shouldHydrate($request, 'o:description')) {
-            $entity->setDescription($request->getValue('o:description'));
+            // The description is printed as HTML, so clean it.
+            $description = $request->getValue('o:description');
+            if (is_string($description)) {
+                $htmlPurifier = $this->getServiceLocator()->get('Omeka\HtmlPurifier');
+                $description = $htmlPurifier->purify($description);
+            }
+            $entity->setDescription($description);
         }
         if ($this->shouldHydrate($request, 'o:query')) {
             $entity->setQuery($request->getValue('o:query'));

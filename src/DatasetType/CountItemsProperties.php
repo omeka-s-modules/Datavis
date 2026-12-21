@@ -51,6 +51,7 @@ class CountItemsProperties extends AbstractDatasetType
         SELECT COUNT(DISTINCT v.resource)
         FROM Omeka\Entity\Value AS v
         WHERE v.resource IN (:item_ids)
+        AND v.isPublic = true
         AND v.property = :property_id';
         $query = $em->createQuery($dql);
         $query->setParameter('item_ids', $this->getItemIds($services, $vis));

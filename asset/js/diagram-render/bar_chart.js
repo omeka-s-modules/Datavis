@@ -116,7 +116,7 @@ Datavis.addDiagramType('bar_chart', (div, dataset, datasetData, diagramData, blo
                 tooltip.style('display', 'inline-block')
                     .style('left', `${e.pageX + 2}px`)
                     .style('top', `${e.pageY + 2}px`)
-                    .html(`${d.label_long ? d.label_long : d.label}: ${Number(d.value).toLocaleString()}`);
+                    .text(`${d.label_long ? d.label_long : d.label}: ${Number(d.value).toLocaleString()}`);
             })
             .on('mouseout', (e, d) => {
                 tooltip.style('display', 'none');

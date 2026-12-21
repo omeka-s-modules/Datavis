@@ -167,7 +167,7 @@ Datavis.addDiagramType('line_chart_time_series', (div, dataset, datasetData, dia
             tooltip.style('display', 'inline-block')
                 .style('left', `${e.pageX + 2}px`)
                 .style('top', `${e.pageY + 2}px`)
-                .html(`${thisDataset.label}: ${Number(thisDataset.value).toLocaleString()}`);
+                .text(`${thisDataset.label}: ${Number(thisDataset.value).toLocaleString()}`);
         })
         .on('mouseout', () => {
             cursor.style('display', 'none');

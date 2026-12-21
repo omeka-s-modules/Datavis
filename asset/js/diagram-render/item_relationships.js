@@ -91,7 +91,10 @@ Datavis.ItemRelationships = {
         }
         // Add the comment div.
         if (node.comment) {
-            commentDiv.innerHTML = node.comment;
+            // The comment is plain text. Datasets generated before version
+            // 1.5.1 hold a <br /> tag at every line break, so remove them.
+            commentDiv.textContent = node.comment.replace(/<br \/>/g, '');
+            commentDiv.style.whiteSpace = 'pre-line';
             contentDiv.appendChild(commentDiv);
         }
         // Add the links table.

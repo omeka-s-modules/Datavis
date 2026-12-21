@@ -61,8 +61,8 @@ class CountItemsItemSets extends AbstractDatasetType
         $itemSetIds = $vis->datasetData()['item_set_ids'] ?? [];
         foreach ($itemSetIds as $itemSetId) {
             $itemSet = $em->find('Omeka\Entity\ItemSet', $itemSetId);
-            if (null === $itemSet) {
-                // This item set does not exist.
+            if (null === $itemSet || !$itemSet->isPublic()) {
+                // This item set does not exist or is private.
                 continue;
             }
             $query->setParameter('item_set_id', $itemSet->getId());

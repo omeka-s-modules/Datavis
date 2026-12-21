@@ -166,8 +166,10 @@ Datavis.addDiagramType('line_chart_time_series_grouped', (div, dataset, datasetD
 
             // Add the cursors that snap to the lines.
             const x0 = x.invert(Math.round(d3.pointer(e)[0]));
-            let tooltipLabel;
-            let tooltipContent = '<table>';
+            // Build the tooltip from elements and text, so a label is never
+            // read as markup.
+            const tooltipLabel = document.createElement('span');
+            const tooltipTable = document.createElement('table');
             nestedDataset.forEach(d => {
                 const thisDataset = d.values[bisect(d.values, x0, 0)];
                 const cursor = svg.append('g')
@@ -179,17 +181,18 @@ Datavis.addDiagramType('line_chart_time_series_grouped', (div, dataset, datasetD
                         .style('display', 'inline-block')
                         .attr('cx', x(thisDataset.datetime))
                         .attr('cy', y(thisDataset.value));
-                tooltipLabel = `<span>${thisDataset.label}</span>`;
-                tooltipContent += `
-                <tr>
-                    <td style="color: ${color(d.key)};">${thisDataset.label_2}</td>
-                    <td>${Number(thisDataset.value).toLocaleString()}</td>
-                </tr>`;
+                tooltipLabel.textContent = thisDataset.label;
+                const tr = tooltipTable.insertRow();
+                const labelTd = tr.insertCell();
+                labelTd.style.color = color(d.key);
+                labelTd.textContent = thisDataset.label_2;
+                const valueTd = tr.insertCell();
+                valueTd.textContent = Number(thisDataset.value).toLocaleString();
             });
             tooltip.style('display', 'inline-block')
                 .style('left', `${e.pageX + 2}px`)
-                .style('top', `${e.pageY + 2}px`)
-                .html(tooltipLabel + tooltipContent + '</table>');
+                .style('top', `${e.pageY + 2}px`);
+            tooltip.node().replaceChildren(tooltipLabel, tooltipTable);
         })
         .on('mouseout', () => {
             tooltip.style('display', 'none')

@@ -79,7 +79,7 @@ class Datavis extends AbstractBlockLayout
         }
         return sprintf(
             '<h5>%s</h5><p>%s</p>%s',
-            $vis->title(),
+            $view->escapeHtml($vis->title()),
             $vis->description(),
             $vis->diagram($view, $blockData)
         );

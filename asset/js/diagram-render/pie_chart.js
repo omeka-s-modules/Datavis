@@ -55,7 +55,7 @@ Datavis.addDiagramType('pie_chart', (div, dataset, datasetData, diagramData, blo
                 tooltip.style('display', 'inline-block')
                     .style('left', `${e.pageX + 2}px`)
                     .style('top', `${e.pageY + 2}px`)
-                    .html(`${d.data.value.label_long ? d.data.value.label_long : d.data.value.label}: ${Number(d.data.value.value).toLocaleString()}`);
+                    .text(`${d.data.value.label_long ? d.data.value.label_long : d.data.value.label}: ${Number(d.data.value.value).toLocaleString()}`);
             })
             .on('mouseout', (e, d) => {
                 tooltip.style('display', 'none');

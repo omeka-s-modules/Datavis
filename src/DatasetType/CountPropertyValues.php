@@ -78,6 +78,7 @@ class CountPropertyValues extends AbstractDatasetType
         SELECT v.value, COUNT(v.value) AS count
         FROM Omeka\Entity\Value AS v
         WHERE v.resource IN (:item_ids)
+        AND v.isPublic = true
         AND v.property = :property_id
         AND v.value IS NOT NULL
         AND v.value != \'\'
