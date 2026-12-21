@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-20 11:46-0400\n"
+"POT-Creation-Date: 2026-12-21 15:53-0500\n"
 "PO-Revision-Date: 2021-06-25 00:54+0000\n"
 "Last-Translator: Pols12 <poltron54@gmail.com>, 2021\n"
 "Language-Team: French (https://app.transifex.com/omeka/teams/14184/fr/)\n"
@@ -127,32 +127,32 @@ msgstr "Configuration du jeu de données"
 msgid "Diagram configuration"
 msgstr "Configuration du diagramme"
 
-#: src/DatasetType/ItemRelationships.php:17
+#: src/DatasetType/ItemRelationships.php:18
 msgid "Item relationships"
 msgstr ""
 
-#: src/DatasetType/ItemRelationships.php:22
+#: src/DatasetType/ItemRelationships.php:23
 msgid "Visualize the relationships between items via their resource values."
 msgstr ""
 
-#: src/DatasetType/ItemRelationships.php:36
+#: src/DatasetType/ItemRelationships.php:37
 msgid "Group by"
 msgstr ""
 
-#: src/DatasetType/ItemRelationships.php:44
+#: src/DatasetType/ItemRelationships.php:45
 msgid "Limit relationships to these properties"
 msgstr ""
 
-#: src/DatasetType/ItemRelationships.php:45
+#: src/DatasetType/ItemRelationships.php:46
 msgid "Selecting no properties will include all relationships."
 msgstr ""
 
-#: src/DatasetType/ItemRelationships.php:51
+#: src/DatasetType/ItemRelationships.php:52
 #: src/DatasetType/CountItemsProperties.php:40
 msgid "Select properties…"
 msgstr "Choisissez des propriétés…"
 
-#: src/DatasetType/ItemRelationships.php:58
+#: src/DatasetType/ItemRelationships.php:59
 msgid "Exclude items without relationships"
 msgstr ""
 
@@ -260,15 +260,15 @@ msgstr "dataset_data doit être un tableau"
 msgid "diagram_data must be an array"
 msgstr "diagram_data doit être un tableau"
 
-#: src/Api/Adapter/DatavisVisAdapter.php:113
+#: src/Api/Adapter/DatavisVisAdapter.php:119
 msgid "A visualization must have a site"
 msgstr "Une visualisation doit avoir un site"
 
-#: src/Api/Adapter/DatavisVisAdapter.php:116
+#: src/Api/Adapter/DatavisVisAdapter.php:122
 msgid "A visualization must have a dataset type"
 msgstr "Une visualisation doit avoir un type de jeu de données"
 
-#: src/Api/Adapter/DatavisVisAdapter.php:119
+#: src/Api/Adapter/DatavisVisAdapter.php:125
 msgid "A visualization must have a title"
 msgstr "Une visualisation doit avoir un titre"
 

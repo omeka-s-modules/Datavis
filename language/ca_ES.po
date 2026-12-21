@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-20 11:46-0400\n"
+"POT-Creation-Date: 2026-12-21 15:53-0500\n"
 "PO-Revision-Date: 2021-06-25 00:54+0000\n"
 "Last-Translator: Rubén Alcaraz Martínez <rubenalcarazmartinez@gmail.com>, 2025\n"
 "Language-Team: Catalan (Spain) (https://app.transifex.com/omeka/teams/14184/ca_ES/)\n"
@@ -127,33 +127,33 @@ msgstr "Configuració del conjunt de dades"
 msgid "Diagram configuration"
 msgstr "Configuració del diagrama"
 
-#: src/DatasetType/ItemRelationships.php:17
+#: src/DatasetType/ItemRelationships.php:18
 msgid "Item relationships"
 msgstr "Relacions entre recursos"
 
-#: src/DatasetType/ItemRelationships.php:22
+#: src/DatasetType/ItemRelationships.php:23
 msgid "Visualize the relationships between items via their resource values."
 msgstr ""
 "Visualitza les relacions entre elements a través dels valors dels recursos."
 
-#: src/DatasetType/ItemRelationships.php:36
+#: src/DatasetType/ItemRelationships.php:37
 msgid "Group by"
 msgstr "Agrupa per"
 
-#: src/DatasetType/ItemRelationships.php:44
+#: src/DatasetType/ItemRelationships.php:45
 msgid "Limit relationships to these properties"
 msgstr "Limita les relacions a aquestes propietats"
 
-#: src/DatasetType/ItemRelationships.php:45
+#: src/DatasetType/ItemRelationships.php:46
 msgid "Selecting no properties will include all relationships."
 msgstr "Si no se selecciona cap propietat, s'inclouran totes les relacions."
 
-#: src/DatasetType/ItemRelationships.php:51
+#: src/DatasetType/ItemRelationships.php:52
 #: src/DatasetType/CountItemsProperties.php:40
 msgid "Select properties…"
 msgstr "Seleccioneu propietats..."
 
-#: src/DatasetType/ItemRelationships.php:58
+#: src/DatasetType/ItemRelationships.php:59
 msgid "Exclude items without relationships"
 msgstr "Exclou els elements sense relacions"
 
@@ -262,15 +262,15 @@ msgstr "dataset_data ha de ser una matriu o vector"
 msgid "diagram_data must be an array"
 msgstr "diagram_data ha de ser una matriu o vector"
 
-#: src/Api/Adapter/DatavisVisAdapter.php:113
+#: src/Api/Adapter/DatavisVisAdapter.php:119
 msgid "A visualization must have a site"
 msgstr "Les visualitzacions han de pertànyer a un lloc"
 
-#: src/Api/Adapter/DatavisVisAdapter.php:116
+#: src/Api/Adapter/DatavisVisAdapter.php:122
 msgid "A visualization must have a dataset type"
 msgstr "Totes les visualitzacions han de tenir un tipus de conjunt de dades"
 
-#: src/Api/Adapter/DatavisVisAdapter.php:119
+#: src/Api/Adapter/DatavisVisAdapter.php:125
 msgid "A visualization must have a title"
 msgstr "La visualització ha de tenir un títol"
 
